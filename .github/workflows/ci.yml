@@ -1,4 +1,4 @@
-name: CI
+name: PRIS CI
 
 on:
   push:
@@ -18,9 +18,14 @@ jobs:
     name: Validate PRIS
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -28,13 +33,13 @@ jobs:
           version: 10.18.0
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --prefer-offline
 
       - name: Typecheck
         run: pnpm check

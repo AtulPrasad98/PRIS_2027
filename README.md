@@ -1,19 +1,46 @@
 # PRIS — Professional Relationship Intelligence
 
-PRIS is an open, shared evidence-backed workspace for understanding professional relationships, preserving context, and choosing thoughtful next actions. It is designed for human review: AI can draft and explain, but it does not decide or send messages.
+PRIS is an evidence-backed relationship operations workspace for understanding professional context, preserving useful history, and choosing thoughtful next actions. It is designed around human judgment: AI can summarize, explain, and draft, but it does not decide or send messages on a user’s behalf.
 
-## What is included
+## Product overview
 
-- Shared contacts, evidence, interactions, relationship states, projects, follow-ups, and notes. Every visitor can view and modify the same workspace.
-- Server-side structured AI for person intelligence, introductions, conversation analysis, and project matching.
-- Persistent light/dark mode and India Standard Time (`Asia/Kolkata`) calendar handling.
-- React + Vite frontend, Express server, tRPC API, Drizzle ORM, and managed database migrations.
-- GitHub Actions CI for typechecking, tests, and the production build.
-- A static project portfolio at [`docs/index.html`](docs/index.html), deployed to GitHub Pages.
+PRIS brings professional relationship work into one structured workspace. Users can maintain contacts, capture evidence and interactions, track relationship states, manage projects and follow-ups, keep notes, and use server-side AI for person intelligence, introductions, conversation analysis, and project matching.
+
+The current deployment is intentionally a **fully open shared workspace**. No Google sign-in or other login is required. Every visitor works with the same records and can view, create, edit, and delete workspace data. Do not enter confidential personal, recruiting, compensation, or sensitive relationship information into the public deployment.
+
+## Core capabilities
+
+- Contact directory with search, filters, relationship states, tags, notes, and follow-up context.
+- Evidence-backed person intelligence with source, confidence, verification, uncertainty, and review metadata.
+- Interaction history for outbound and inbound conversations, channels, dates, summaries, and intended outcomes.
+- AI-assisted introductions, conversation analysis, relationship-state recommendations, and project matching.
+- Projects, professional profile, follow-ups, notes, data export, and India Standard Time (`Asia/Kolkata`) calendar handling.
+- Persistent light and dark themes with a recruitment, people-management, and professional-operations visual language.
+
+## Technology stack
+
+The application uses React, Vite, TypeScript, Express, tRPC, Drizzle ORM, MySQL, Vitest, and server-side built-in Manus AI. The browser communicates with the Express API through tRPC; database access and AI calls remain server-side.
+
+## Repository structure
+
+```text
+client/                 React application, routes, components, hooks, and styles
+server/                 Express server, tRPC routers, database helpers, and AI services
+drizzle/                Database schema and migrations
+shared/                 Shared constants and types
+docs/                   Static portfolio and architecture documentation
+.github/workflows/      CI and GitHub Pages workflows
+```
 
 ## Local development
 
-Requirements: Node.js 22 and pnpm 10.18.0.
+### Requirements
+
+- Node.js 22
+- pnpm 10.18.0
+- A database and runtime configuration when exercising persistent server features
+
+### Setup
 
 ```bash
 cp .env.example .env.local
@@ -21,27 +48,37 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The development server runs on port 3000 by default. Never commit `.env.local` or real credentials.
+The development server listens on port `3000` by default. Never commit `.env.local`, runtime credentials, database URLs, API keys, private keys, or generated logs.
 
-## Quality checks
+## Quality gates
+
+Run the same checks locally that GitHub Actions runs for pushes and pull requests targeting `main`:
 
 ```bash
 pnpm check       # TypeScript diagnostics
 pnpm test        # Vitest suite
-pnpm build       # Frontend and server production build
+pnpm build       # Production frontend and server build
 ```
 
-The same checks run in [GitHub Actions](.github/workflows/ci.yml) for pushes and pull requests targeting `main`.
+The CI workflow uses a pinned pnpm version, Node.js 22, frozen-lockfile installation, cancellation of superseded runs, and a 15-minute job timeout.
 
-## Deployment boundaries
+## Deployment model
 
-The open PRIS workspace runs on the Manus-managed runtime because it needs server routes, database access, and built-in AI. Authentication is intentionally bypassed: visitors use one shared workspace identity, so all records and changes are public to anyone with the application URL. Runtime values are supplied through managed secrets and environment configuration.
+The complete PRIS application runs on the Manus-managed runtime because it requires server routes, database access, and server-side AI. The current public deployment is the shared workspace described above. Runtime values are supplied through managed environment configuration and are not committed to GitHub.
 
-GitHub Pages hosts only the static portfolio overview in `docs/`; it cannot host the shared PRIS backend or database. The Pages workflow is defined in [.github/workflows/pages.yml](.github/workflows/pages.yml).
+GitHub Pages hosts only the static portfolio in [`docs/`](docs/). It cannot host the application backend, database, or AI runtime. The Pages workflow is defined in [`.github/workflows/pages.yml`](.github/workflows/pages.yml); it requires GitHub Pages to be enabled for the repository by an account or integration with Pages administration permission.
+
+## Security and data handling
+
+The repository is public and has explicit ignore rules for environment files, credentials, private keys, logs, database artifacts, and build output. The public shared deployment is not a private data store. Review [SECURITY.md](SECURITY.md) before entering any real contact or career information, and use managed runtime configuration for secrets.
+
+## Contributing
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md), keep changes focused, run the quality gates, and document behavior that affects deployment or data handling. Do not add private credentials to source, issues, pull requests, or test fixtures.
 
 ## Documentation
 
-- [Contributing](CONTRIBUTING.md)
-- [Security policy](SECURITY.md)
 - [Architecture](docs/architecture.md)
+- [Contributing guide](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
 - [MIT License](LICENSE)
