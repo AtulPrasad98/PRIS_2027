@@ -1,18 +1,20 @@
 # CI/CD and release guide
 
-PRIS uses two GitHub Actions workflows with different responsibilities:
+PRIS uses two repository workflows plus GitHub's Pages deployment service:
 
 - **PRIS CI** (`.github/workflows/ci.yml`) validates source changes.
-- **Deploy portfolio to GitHub Pages** (`.github/workflows/pages.yml`) publishes only the static portfolio in `docs/`.
+- **Validate portfolio source** (`.github/workflows/pages.yml`) validates the static portfolio entrypoint in `docs/`.
+- **pages-build-deployment** is GitHub-managed and performs the current legacy branch-based Pages deployment.
 
 The complete PRIS application is published through the Manus-managed runtime. GitHub Pages is not an alternative application host because it cannot run the Express server, database access, or server-side AI.
 
 ## When workflows run
 
-| Workflow     | Trigger                                                         | Purpose                                                                                  |
-| ------------ | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| PRIS CI      | Pushes and pull requests targeting `main`, plus manual dispatch | Typecheck, tests, production build, static frontend build, and repository hygiene checks |
-| GitHub Pages | Pushes to `main` and manual dispatch                            | Upload and deploy `docs/` as a static site                                               |
+| Workflow             | Trigger                                                         | Purpose                                                                                  |
+| -------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| PRIS CI              | Pushes and pull requests targeting `main`, plus manual dispatch | Typecheck, tests, production build, static frontend build, and repository hygiene checks |
+| Portfolio validation | Pushes to `main` and manual dispatch                            | Verify that `docs/index.html` exists and contains the PRIS entrypoint                    |
+| GitHub-managed Pages | After a Pages source change or push                             | Publish the repository's configured Pages source                                         |
 
 Superseded runs are cancelled through workflow concurrency so that an older commit does not consume CI time after a newer commit is pushed.
 
@@ -38,7 +40,7 @@ pnpm build:static
 4. Confirm no `.env` files, credentials, API keys, private keys, dumps, or logs are tracked.
 5. Push or merge to `main` and confirm the **PRIS CI** run succeeds.
 6. Publish the application through the Manus deployment workflow when server, database, or AI behavior changed.
-7. If the portfolio changed, confirm the Pages workflow succeeds and inspect [the published portfolio](https://atulprasad98.github.io/PRIS_2027/).
+7. If the portfolio changed, confirm the portfolio validation workflow and GitHub-managed Pages deployment succeed, then inspect [the published site](https://atulprasad98.github.io/PRIS_2027/).
 8. Run a read-only health check against the deployed application after release.
 
 ## Troubleshooting
@@ -47,9 +49,9 @@ pnpm build:static
 
 Check that `pnpm-lock.yaml` is committed and that dependency changes were made with the repository's pinned pnpm version (`10.18.0`). CI uses `--frozen-lockfile`, so it intentionally fails when the manifest and lockfile disagree.
 
-### The application build passes but Pages fails
+### The application build passes but Pages configuration is wrong
 
-The application build and Pages deployment are separate. Inspect the Pages workflow permissions and the repository's **Settings → Pages → Source** configuration. The repository integration must have permission to use GitHub Pages; source code alone cannot enable the Pages site.
+The application build and Pages deployment are separate. Inspect the repository's **Settings → Pages → Build and deployment** configuration. The current repository uses GitHub's legacy branch deployment. To deploy `docs/` directly, an administrator must either select `main` with the `/docs` folder or select **GitHub Actions**. The repository integration cannot change that administration setting automatically.
 
 ### Runtime health checks fail after deployment
 

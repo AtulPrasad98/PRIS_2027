@@ -85,7 +85,7 @@ The CI workflow uses a pinned pnpm version, Node.js 22, frozen-lockfile installa
 
 The complete PRIS application runs on the Manus-managed runtime because it requires server routes, database access, and server-side AI. The current public deployment is the shared workspace described above. Runtime values are supplied through managed environment configuration and are not committed to GitHub.
 
-GitHub Pages hosts only the static portfolio in [`docs/`](docs/) at [atulprasad98.github.io/PRIS_2027](https://atulprasad98.github.io/PRIS_2027/). It cannot host the application backend, database, or AI runtime. The Pages workflow is defined in [`.github/workflows/pages.yml`](.github/workflows/pages.yml); repository Pages administration is required to configure or change the site.
+GitHub Pages hosts the repository's configured static site at [atulprasad98.github.io/PRIS_2027](https://atulprasad98.github.io/PRIS_2027/). The portfolio source is maintained in [`docs/`](docs/), while [`.github/workflows/pages.yml`](.github/workflows/pages.yml) validates that source. The repository currently uses GitHub's legacy branch-based Pages configuration; an administrator must select `/docs` or GitHub Actions in **Settings → Pages** to change the published source. GitHub Pages cannot host the application backend, database, or AI runtime.
 
 ## Security and data handling
 
