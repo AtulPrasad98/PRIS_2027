@@ -2,6 +2,8 @@
 
 PRIS is an evidence-backed relationship operations workspace for understanding professional context, preserving useful history, and choosing thoughtful next actions. It is designed around human judgment: AI can summarize, explain, and draft, but it does not decide or send messages on a user’s behalf.
 
+**Live application:** [prisdesk-jfd7sdn5.manus.space](https://prisdesk-jfd7sdn5.manus.space) · **Static portfolio:** published from [`docs/`](docs/) when GitHub Pages is enabled.
+
 ## Product overview
 
 PRIS brings professional relationship work into one structured workspace. Users can maintain contacts, capture evidence and interactions, track relationship states, manage projects and follow-ups, keep notes, and use server-side AI for person intelligence, introductions, conversation analysis, and project matching.
@@ -48,7 +50,23 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The development server listens on port `3000` by default. Never commit `.env.local`, runtime credentials, database URLs, API keys, private keys, or generated logs.
+The development server listens on port `3000` by default. Never commit `.env.local`, runtime credentials, database URLs, API keys, private keys, or generated logs. The application uses `Asia/Kolkata` for user-facing calendar behavior; keep stored timestamps and display conversions consistent with that rule.
+
+### Available commands
+
+| Command             | Purpose                                           |
+| ------------------- | ------------------------------------------------- |
+| `pnpm dev`          | Start the full development server on port 3000    |
+| `pnpm dev:static`   | Serve the Vite frontend for static portfolio work |
+| `pnpm check`        | Run TypeScript diagnostics without emitting files |
+| `pnpm test`         | Run the Vitest suite once                         |
+| `pnpm build`        | Build the production frontend and server bundle   |
+| `pnpm build:static` | Build the static Vite portfolio                   |
+| `pnpm db:push`      | Generate and apply local Drizzle migrations       |
+| `pnpm db:migrate`   | Apply existing Drizzle migrations                 |
+| `pnpm format`       | Format the repository with Prettier               |
+
+Database commands require a correctly configured local runtime and should not be run against production accidentally.
 
 ## Quality gates
 
@@ -58,9 +76,10 @@ Run the same checks locally that GitHub Actions runs for pushes and pull request
 pnpm check       # TypeScript diagnostics
 pnpm test        # Vitest suite
 pnpm build       # Production frontend and server build
+pnpm build:static # Static portfolio build
 ```
 
-The CI workflow uses a pinned pnpm version, Node.js 22, frozen-lockfile installation, cancellation of superseded runs, and a 15-minute job timeout.
+The CI workflow uses a pinned pnpm version, Node.js 22, frozen-lockfile installation, cancellation of superseded runs, least-privilege permissions, and explicit artifact/build checks. See [CI/CD and release guide](docs/ci-cd.md) for the release checklist and troubleshooting.
 
 ## Deployment model
 
@@ -79,6 +98,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md), keep changes focused, run the qu
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [CI/CD and release guide](docs/ci-cd.md)
 - [Contributing guide](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 - [MIT License](LICENSE)

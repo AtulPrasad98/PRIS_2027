@@ -12,4 +12,8 @@ The runtime is deployed on Manus because it requires server routes, database acc
 
 ## Quality gates
 
-The CI workflow installs the pinned pnpm version, runs `pnpm check`, runs `pnpm test`, and runs the full `pnpm build` on pushes and pull requests targeting `main`.
+The CI workflow installs the pinned pnpm version, runs `pnpm check`, runs `pnpm test`, runs the full `pnpm build`, builds the static portfolio with `pnpm build:static`, and performs repository hygiene checks on pushes and pull requests targeting `main`. See [CI/CD and release guide](ci-cd.md) for release sequencing and troubleshooting.
+
+## Data and time boundaries
+
+The database and server procedures are the source of truth for persisted workspace records. The browser communicates through tRPC rather than accessing database credentials directly. User-facing calendar behavior is aligned to `Asia/Kolkata` (Indian Standard Time); deployment configuration must preserve that convention when displaying or interpreting dates.

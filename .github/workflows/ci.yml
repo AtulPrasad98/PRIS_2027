@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -47,5 +48,17 @@ jobs:
       - name: Run tests
         run: pnpm test
 
+      - name: Build static portfolio
+        run: pnpm build:static
+
       - name: Build application
         run: pnpm build
+
+      - name: Verify generated artifacts
+        run: |
+          test -s dist/public/index.html
+          test -s dist/index.js
+          test -s docs/index.html
+
+      - name: Check repository diff
+        run: git diff --check
