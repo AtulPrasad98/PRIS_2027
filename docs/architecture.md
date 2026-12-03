@@ -12,7 +12,7 @@ The runtime is deployed on Manus because it requires server routes, database acc
 
 ## Quality gates
 
-The CI workflow installs the pinned pnpm version, runs `pnpm check`, runs `pnpm test`, runs the full `pnpm build`, builds the static portfolio with `pnpm build:static`, and performs repository hygiene checks on pushes and pull requests targeting `main`. See [CI/CD and release guide](ci-cd.md) for release sequencing and troubleshooting.
+The CI workflow installs the pinned pnpm version, runs `pnpm check`, runs `pnpm test`, runs the full `pnpm build`, builds the static frontend bundle with `pnpm build:static`, and performs repository hygiene checks on pushes and pull requests targeting `main`. The Pages workflow separately publishes the committed `docs/` directory. See [CI/CD and release guide](ci-cd.md) for release sequencing and troubleshooting.
 
 ## Data and time boundaries
 

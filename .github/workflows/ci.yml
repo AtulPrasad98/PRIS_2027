@@ -48,7 +48,7 @@ jobs:
       - name: Run tests
         run: pnpm test
 
-      - name: Build static portfolio
+      - name: Build static frontend bundle
         run: pnpm build:static
 
       - name: Build application

@@ -9,10 +9,10 @@ The complete PRIS application is published through the Manus-managed runtime. Gi
 
 ## When workflows run
 
-| Workflow     | Trigger                                                         | Purpose                                                                                   |
-| ------------ | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| PRIS CI      | Pushes and pull requests targeting `main`, plus manual dispatch | Typecheck, tests, production build, static portfolio build, and repository hygiene checks |
-| GitHub Pages | Pushes to `main` and manual dispatch                            | Upload and deploy `docs/` as a static site                                                |
+| Workflow     | Trigger                                                         | Purpose                                                                                  |
+| ------------ | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| PRIS CI      | Pushes and pull requests targeting `main`, plus manual dispatch | Typecheck, tests, production build, static frontend build, and repository hygiene checks |
+| GitHub Pages | Pushes to `main` and manual dispatch                            | Upload and deploy `docs/` as a static site                                               |
 
 Superseded runs are cancelled through workflow concurrency so that an older commit does not consume CI time after a newer commit is pushed.
 
@@ -28,7 +28,7 @@ pnpm build
 pnpm build:static
 ```
 
-The static build is intentionally separate from `pnpm build`: it confirms that the portfolio can be generated independently of the server bundle.
+`pnpm build:static` validates the Vite frontend bundle independently of the server bundle. The GitHub Pages workflow does not use that output; it uploads the committed `docs/` directory directly.
 
 ## Release checklist
 
@@ -38,7 +38,7 @@ The static build is intentionally separate from `pnpm build`: it confirms that t
 4. Confirm no `.env` files, credentials, API keys, private keys, dumps, or logs are tracked.
 5. Push or merge to `main` and confirm the **PRIS CI** run succeeds.
 6. Publish the application through the Manus deployment workflow when server, database, or AI behavior changed.
-7. If the portfolio changed, confirm the Pages workflow succeeds and inspect its published URL.
+7. If the portfolio changed, confirm the Pages workflow succeeds and inspect [the published portfolio](https://atulprasad98.github.io/PRIS_2027/).
 8. Run a read-only health check against the deployed application after release.
 
 ## Troubleshooting

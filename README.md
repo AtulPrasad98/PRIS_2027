@@ -2,7 +2,7 @@
 
 PRIS is an evidence-backed relationship operations workspace for understanding professional context, preserving useful history, and choosing thoughtful next actions. It is designed around human judgment: AI can summarize, explain, and draft, but it does not decide or send messages on a user’s behalf.
 
-**Live application:** [prisdesk-jfd7sdn5.manus.space](https://prisdesk-jfd7sdn5.manus.space) · **Static portfolio:** published from [`docs/`](docs/) when GitHub Pages is enabled.
+**Live application:** [prisdesk-jfd7sdn5.manus.space](https://prisdesk-jfd7sdn5.manus.space) · **Static portfolio:** [atulprasad98.github.io/PRIS_2027](https://atulprasad98.github.io/PRIS_2027/)
 
 ## Product overview
 
@@ -61,7 +61,7 @@ The development server listens on port `3000` by default. Never commit `.env.loc
 | `pnpm check`        | Run TypeScript diagnostics without emitting files |
 | `pnpm test`         | Run the Vitest suite once                         |
 | `pnpm build`        | Build the production frontend and server bundle   |
-| `pnpm build:static` | Build the static Vite portfolio                   |
+| `pnpm build:static` | Build the static Vite frontend bundle             |
 | `pnpm db:push`      | Generate and apply local Drizzle migrations       |
 | `pnpm db:migrate`   | Apply existing Drizzle migrations                 |
 | `pnpm format`       | Format the repository with Prettier               |
@@ -76,7 +76,7 @@ Run the same checks locally that GitHub Actions runs for pushes and pull request
 pnpm check       # TypeScript diagnostics
 pnpm test        # Vitest suite
 pnpm build       # Production frontend and server build
-pnpm build:static # Static portfolio build
+pnpm build:static # Static Vite frontend build
 ```
 
 The CI workflow uses a pinned pnpm version, Node.js 22, frozen-lockfile installation, cancellation of superseded runs, least-privilege permissions, and explicit artifact/build checks. See [CI/CD and release guide](docs/ci-cd.md) for the release checklist and troubleshooting.
@@ -85,7 +85,7 @@ The CI workflow uses a pinned pnpm version, Node.js 22, frozen-lockfile installa
 
 The complete PRIS application runs on the Manus-managed runtime because it requires server routes, database access, and server-side AI. The current public deployment is the shared workspace described above. Runtime values are supplied through managed environment configuration and are not committed to GitHub.
 
-GitHub Pages hosts only the static portfolio in [`docs/`](docs/). It cannot host the application backend, database, or AI runtime. The Pages workflow is defined in [`.github/workflows/pages.yml`](.github/workflows/pages.yml); it requires GitHub Pages to be enabled for the repository by an account or integration with Pages administration permission.
+GitHub Pages hosts only the static portfolio in [`docs/`](docs/) at [atulprasad98.github.io/PRIS_2027](https://atulprasad98.github.io/PRIS_2027/). It cannot host the application backend, database, or AI runtime. The Pages workflow is defined in [`.github/workflows/pages.yml`](.github/workflows/pages.yml); repository Pages administration is required to configure or change the site.
 
 ## Security and data handling
 
